@@ -12,34 +12,40 @@ import { Suspense } from "react";
 
 export const Navigation = () => {
   return (
-    <Suspense fallback={<span>Loading....</span>} >
-      <Router>
-        <div className="main-layout">
-          <nav>
-            <img src={logo} alt="React Logo" />
-            <ul>
-              {router.map(({ to, name, path }) => (
-                <li key={path}>
-                  <NavLink
-                    to={to}
-                    className={({ isActive }) => (isActive ? "nav-active" : "")}
-                  >
-                    {name}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+    <Router>
+      <div className="main-layout">
+        <nav>
+          <img src={logo} alt="React Logo" />
+          <ul>
+            {router.map(({ to, name, path }) => (
+              <li key={path}>
+                <NavLink
+                  to={to}
+                  className={({ isActive }) =>
+                    isActive ? "nav-active" : undefined
+                  }
+                >
+                  {name}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
+        {/* Keep the navigation visible while lazy pages load by wrapping only the routes in Suspense */}
+        <Suspense fallback={<span>Loading....</span>}>
           <Routes>
             {router.map(({ path, Component }) => (
               <Route key={path} path={path} element={<Component />} />
             ))}
 
-            <Route path="/*" element={<Navigate to={router[0].to} replace />} />
+            <Route
+              path="/*"
+              element={<Navigate to={router[0]?.to ?? "/"} replace />}
+            />
           </Routes>
-        </div>
-      </Router>
-    </Suspense>
+        </Suspense>
+      </div>
+    </Router>
   );
 };
