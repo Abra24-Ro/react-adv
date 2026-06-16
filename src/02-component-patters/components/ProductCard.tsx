@@ -1,13 +1,20 @@
 import styles from "../styles/styles.module.css";
-import { createContext } from "react";
+import { createContext, ReactNode } from "react";
 import { useCounter } from "../hooks/useCounter";
-import { ProductContextProps, Props } from "../interface";
+import { Product, ProductContextProps } from "../interface";
+
+export interface Props {
+  product: Product;
+  children?: ReactNode;
+  className?: string;
+  style?: React.CSSProperties;
+}
 
 export const ProductContext = createContext({} as ProductContextProps);
 
 const { Provider } = ProductContext;
 
-export const ProductCard = ({ children, product }: Props) => {
+export const ProductCard = ({ children, product, className, style }: Props) => {
   const { counter, increasyBy } = useCounter();
 
   return (
@@ -18,9 +25,7 @@ export const ProductCard = ({ children, product }: Props) => {
         product,
       }}
     >
-      <div className={styles.productCard}>
-        <h2>ProductCard</h2>
-
+      <div style={style} className={`${styles.productCard} ${className ?? ""}`}>
         {children}
 
         {/* <ProductImage img={product.img} title={product.title} />

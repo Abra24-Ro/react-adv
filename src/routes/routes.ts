@@ -1,5 +1,5 @@
 import { JSX} from "react";
-import { ShoppingPage } from "./02-component-patters/pages/ShoppingPage";
+import { ShoppingPage } from  "../02-component-patters/pages/ShoppingPage"
 
 type JSXCOMPONENT = () => JSX.Element;
 

@@ -2,11 +2,16 @@ import { useContext } from "react";
 import { ProductContext } from "./ProductCard";
 import styles from "../styles/styles.module.css";
 
-export const ProductButtons = () => {
+interface PropsButtons {
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+export const ProductButtons = ({ className,style }: PropsButtons) => {
   const { increasyBy, counter } = useContext(ProductContext);
 
   return (
-    <div className={styles.buttonsContainer}>
+    <div style={style} className={`${styles.buttonsContainer} ${className ?? ""} `}>
       <button
         disabled={counter === 0}
         onClick={() => increasyBy(-1)}
