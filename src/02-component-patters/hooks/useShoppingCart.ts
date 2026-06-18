@@ -14,11 +14,7 @@ export const useShoppingCart = () => {
     product: Product;
   }) => {
     setShoppingCart((oldShopping) => {
-      const productInCart = oldShopping[product.id];
-
-      const newCounter = Math.max((productInCart?.counter || 0) + count, 0);
-
-      if (newCounter === 0) {
+      if (count === 0) {
         const { [product.id]: toDelete, ...rest } = oldShopping;
         return rest;
       }
@@ -27,7 +23,7 @@ export const useShoppingCart = () => {
         ...oldShopping,
         [product.id]: {
           ...product,
-          counter: newCounter,
+          counter: count,
         },
       };
     });
