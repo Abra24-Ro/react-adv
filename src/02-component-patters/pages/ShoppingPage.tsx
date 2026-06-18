@@ -1,23 +1,16 @@
-import {
-  ProductButtons,
-  ProductCard,
-  ProductImage,
-  ProductTitle,
-} from "../components";
+import { ProductCard } from "../components";
 import "../styles/custom-styles.css";
 
-import { Product } from "../interface/product.interface";
-
-const product: Product = {
-  id: "1",
-  title: "Mouse",
-  img: "./coffee-mug.png",
-};
+import { products } from "../data/products.data";
+import { useShoppingCart } from "../hooks/useShoppingCart";
 
 export const ShoppingPage = () => {
+  const { onProductCountChange, shoppingCart } = useShoppingCart();
+
   return (
     <div>
       <h2>Shopping Store</h2>
+
       <div
         style={{
           display: "flex",
@@ -26,29 +19,37 @@ export const ShoppingPage = () => {
           gap: "5px",
         }}
       >
-        <ProductCard product={product} className="bg-dark text-white">
-          <ProductCard.Image className="custom-image" />
-          <ProductCard.Title className="text-white" />
-          <ProductCard.Buttons className="custom-buttons" />
-        </ProductCard>
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            value={shoppingCart[product.id]?.counter || 0}
+            onChange={onProductCountChange}
+            className="bg-dark text-white"
+          >
+            <ProductCard.Image className="custom-image" />
+            <ProductCard.Title className="text-white" />
+            <ProductCard.Buttons className="custom-buttons" />
+          </ProductCard>
+        ))}
+      </div>
 
-        <ProductCard product={product} className="bg-dark text-white">
-          <ProductImage className="custom-image" />
-          <ProductTitle className="text-white" />
-          <ProductButtons className="custom-buttons" />
-        </ProductCard>
+      <div className="shopping-cart">
+        <h2>Cart</h2>
 
-        <ProductCard
-          product={product}
-          style={{ background: "#0d1b35", color: "white" }}
-        >
-          <ProductImage />
-          <ProductTitle />
-          <ProductButtons
-            className="custom-buttons"
-            style={{ display: "flex", justifyContent: "end" }}
-          />
-        </ProductCard>
+        {Object.values(shoppingCart).map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            value={product.counter}
+            onChange={onProductCountChange}
+            className="bg-dark text-white"
+          >
+            <ProductCard.Image className="custom-image" />
+            <ProductCard.Title className="text-white" />
+            <ProductCard.Buttons className="custom-buttons" />
+          </ProductCard>
+        ))}
       </div>
     </div>
   );

@@ -21,3 +21,13 @@ export interface ProductCardComponent extends FC<ProductCardProps> {
   Title: typeof ProductTitle;
   Buttons: typeof ProductButtons;
 }
+
+
+export interface onChangeArgs  {
+  product:Product;
+  count:number
+}
+
+export interface ProductInCart extends Product {
+  counter: number;
+}

@@ -7,11 +7,14 @@ interface PropsButtons {
   style?: React.CSSProperties;
 }
 
-export const ProductButtons = ({ className,style }: PropsButtons) => {
+export const ProductButtons = ({ className, style }: PropsButtons) => {
   const { increasyBy, counter } = useContext(ProductContext);
 
   return (
-    <div style={style} className={`${styles.buttonsContainer} ${className ?? ""} `}>
+    <div
+      style={style}
+      className={`${styles.buttonsContainer} ${className ?? ""}`}
+    >
       <button
         disabled={counter === 0}
         onClick={() => increasyBy(-1)}
