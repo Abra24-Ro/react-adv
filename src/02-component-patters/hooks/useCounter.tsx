@@ -1,31 +1,76 @@
 import { useEffect, useState } from "react";
-import { onChangeArgs, Product } from "../interface";
+import type { InitialValues, onChangeArgs, Product } from "../interface";
 
-interface useProductArgs {
+interface UseProductArgs {
   product: Product;
   onChange?: (args: onChangeArgs) => void;
   value?: number;
+  initialValues?: InitialValues;
+  maxCount?: number;
 }
 
 export const useCounter = ({
   onChange,
   product,
-  value = 0,
-}: useProductArgs) => {
-  const [counter, setCounter] = useState(value);
+  value,
+  maxCount,
+  initialValues,
+}: UseProductArgs) => {
+  const isControlled = value !== undefined;
 
-  const increasyBy = (value: number) => {
-    const newValue = Math.max(counter + value, 0);
-    setCounter(newValue);
+  const [counter, setCounter] = useState<number>(
+    initialValues?.count ?? value ?? 0,
+  );
 
-    onChange && onChange({ count: newValue, product });
+  const currentCounter = isControlled ? value : counter;
+
+  const currentMaxCount = maxCount ?? initialValues?.maxCount;
+
+  const isMaxCountReached =
+    currentMaxCount !== undefined && currentCounter >= currentMaxCount;
+
+  const increasyBy = (changeBy: number) => {
+    let newValue = Math.max(currentCounter + changeBy, 0);
+
+    if (currentMaxCount !== undefined) {
+      newValue = Math.min(newValue, currentMaxCount);
+    }
+
+    if (!isControlled) {
+      setCounter(newValue);
+    }
+
+    onChange?.({
+      count: newValue,
+      product,
+    });
   };
+
+  const reset = () => {
+    const resetValue = initialValues?.count ?? value ?? 0;
+
+    if (!isControlled) {
+      setCounter(resetValue);
+    }
+
+    onChange?.({
+      count: resetValue,
+      product,
+    });
+  };
+
   useEffect(() => {
-    setCounter(value);
-  }, [value]);
+    if (isControlled) {
+      setCounter(value);
+    }
+  }, [isControlled, value]);
 
   return {
+    counter: currentCounter,
     increasyBy,
-    counter,
+    reset,
+    initialValues,
+    maxCount: currentMaxCount,
+    isMaxCountReached,
   };
 };

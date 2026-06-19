@@ -64,6 +64,25 @@
   width: 40px;
 }
 
+.reset-button {
+  cursor: pointer;
+  margin: 10px;
+  padding: 6px 10px;
+  border: 1px solid white;
+  border-radius: 5px;
+  background-color: transparent;
+  color: white;
+}
+
+.reset-button:not(:disabled):hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.reset-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .shopping-cart {
   max-width: calc(100vw - 32px);
   position: fixed;

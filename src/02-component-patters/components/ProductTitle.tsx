@@ -1,15 +1,16 @@
-import { useContext } from "react";
-import { ProductContext } from "./ProductCard";
 import styles from "../styles/styles.module.css";
+import { useProductContext } from "../hooks/useProductContext ";
 
 interface PropsTitle {
   className?: string;
 }
 
 export const ProductTitle = ({ className }: PropsTitle) => {
-  const { product } = useContext(ProductContext);
+  const { product } = useProductContext();
   const { title } = product;
   return (
-    <span className={`${styles.productDescription} ${className ?? ""}`}>{title}</span>
+    <span className={`${styles.productDescription} ${className ?? ""}`}>
+      {title}
+    </span>
   );
 };

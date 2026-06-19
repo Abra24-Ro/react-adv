@@ -14,6 +14,9 @@ export interface ProductContextProps {
   counter: number;
   increasyBy: (value: number) => void;
   product: Product;
+  maxCount?: number;
+  isMaxCountReached: boolean;
+  reset: () => void;
 }
 
 export interface ProductCardComponent extends FC<ProductCardProps> {
@@ -22,12 +25,25 @@ export interface ProductCardComponent extends FC<ProductCardProps> {
   Buttons: typeof ProductButtons;
 }
 
-
-export interface onChangeArgs  {
-  product:Product;
-  count:number
+export interface onChangeArgs {
+  product: Product;
+  count: number;
 }
 
 export interface ProductInCart extends Product {
   counter: number;
+}
+
+export interface InitialValues {
+  count?: number;
+  maxCount?: number;
+}
+
+export interface ProductCartHandlers {
+  counter: number;
+  isMaxCountReached: boolean;
+  product: Product;
+  increasyBy: (value: number) => void;
+  reset: () => void;
+  maxCount?: number;
 }

@@ -1,18 +1,32 @@
 import styles from "../styles/styles.module.css";
-import { createContext, type ReactNode, type CSSProperties } from "react";
+import {
+  createContext,
+  type CSSProperties,
+  type ReactNode,
+  useMemo,
+} from "react";
+
 import { useCounter } from "../hooks/useCounter";
-import type { onChangeArgs, Product, ProductContextProps } from "../interface";
+
+import type {
+  InitialValues,
+  onChangeArgs,
+  Product,
+  ProductCartHandlers,
+  ProductContextProps,
+} from "../interface";
 
 export interface Props {
   product: Product;
-  children?: ReactNode;
+  children: (args: ProductCartHandlers) => ReactNode;
   className?: string;
   style?: CSSProperties;
   onChange?: (args: onChangeArgs) => void;
-  value?:number
+  value?: number;
+  initialValues?: InitialValues;
 }
 
-export const ProductContext = createContext({} as ProductContextProps);
+export const ProductContext = createContext<ProductContextProps | null>(null);
 
 const { Provider } = ProductContext;
 
@@ -22,25 +36,45 @@ export const ProductCard = ({
   className,
   style,
   onChange,
-  value
+  value,
+  initialValues,
 }: Props) => {
-  const { counter, increasyBy } = useCounter({ onChange, product,value });
+  const {
+    counter,
+    increasyBy,
+    reset,
+    maxCount,
+    isMaxCountReached,
+  } = useCounter({
+    onChange,
+    product,
+    value,
+    initialValues,
+  });
+
+  const providerValue = useMemo(
+    () => ({
+      counter,
+      increasyBy,
+      product,
+      maxCount,
+      reset,
+      isMaxCountReached,
+    }),
+    [counter, increasyBy, product, maxCount, reset, isMaxCountReached]
+  );
 
   return (
-    <Provider
-      value={{
-        counter,
-        increasyBy,
-        product,
-      }}
-    >
+    <Provider value={providerValue}>
       <div style={style} className={`${styles.productCard} ${className ?? ""}`}>
-        {children}
-
-        {/* <ProductImage img={product.img} title={product.title} />
-
-      <ProductTitle title={product.title} />
-      <ProductButtons increasyBy={increasyBy} counter={counter} /> */}
+        {children({
+          counter,
+          maxCount,
+          isMaxCountReached,
+          increasyBy,
+          reset,
+          product,
+        })}
       </div>
     </Provider>
   );

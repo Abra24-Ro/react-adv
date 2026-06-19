@@ -1,14 +1,16 @@
-import { useContext } from "react";
-import { ProductContext } from "./ProductCard";
 import styles from "../styles/styles.module.css";
+import { useProductContext } from "../hooks/useProductContext ";
 
 interface PropsButtons {
   className?: string;
   style?: React.CSSProperties;
+  maxCount?: number;
 }
 
 export const ProductButtons = ({ className, style }: PropsButtons) => {
-  const { increasyBy, counter } = useContext(ProductContext);
+  const { counter, increasyBy, maxCount } = useProductContext();
+
+  const isMaxCountReached = maxCount !== undefined && counter >= maxCount;
 
   return (
     <div
@@ -18,12 +20,18 @@ export const ProductButtons = ({ className, style }: PropsButtons) => {
       <button
         disabled={counter === 0}
         onClick={() => increasyBy(-1)}
-        className={styles.buttonMinus}
+        className={[styles.button, styles.buttonMinus].join(" ")}
       >
         -
       </button>
+
       <div className={styles.countLabel}>{counter}</div>
-      <button className={styles.buttonAdd} onClick={() => increasyBy(+1)}>
+
+      <button
+        disabled={isMaxCountReached}
+        className={[styles.button, styles.buttonAdd].join(" ")}
+        onClick={() => increasyBy(+1)}
+      >
         +
       </button>
     </div>

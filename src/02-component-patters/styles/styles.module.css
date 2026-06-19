@@ -6,11 +6,12 @@
   width: 250px;
   margin-right: 5px;
   margin-top: 5px;
+  overflow: hidden;
 }
 
 .productImg {
-  border-radius: 15px 15px 0px 0px;
   width: 100%;
+  display: block;
 }
 
 .productDescription {
@@ -23,20 +24,30 @@
   flex-direction: row;
 }
 
-.buttonMinus {
+.button {
   cursor: pointer;
   background-color: transparent;
   border: 1px solid black;
-  border-radius: 5px 0px 0px 5px;
   font-size: 20px;
   width: 30px;
+  height: 32px;
 }
 
-.buttonMinus:hover {
+.buttonMinus {
+  border-radius: 5px 0 0 5px;
+}
+
+.buttonAdd {
+  border-radius: 0 5px 5px 0;
+}
+
+.button:not(:disabled):hover {
   background-color: rgba(0, 0, 0, 0.1);
 }
-.buttonMinus:disabled {
+
+.button:disabled {
   cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .countLabel {
@@ -47,17 +58,4 @@
   padding-top: 5px;
   text-align: center;
   width: 30px;
-}
-
-.buttonAdd {
-  cursor: pointer;
-  background-color: transparent;
-  border: 1px solid black;
-  border-radius: 0px 5px 5px 0px;
-  font-size: 20px;
-  width: 30px;
-}
-
-.buttonAdd:hover {
-  background-color: rgba(0, 0, 0, 0.1);
 }
