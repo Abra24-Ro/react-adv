@@ -1,0 +1,131 @@
+.main-layout {
+  min-height: 100vh;
+  display: flex;
+  background:
+    radial-gradient(circle at top, rgba(0, 255, 136, 0.1), transparent 35%),
+    linear-gradient(135deg, #020617, #000000 65%);
+}
+
+/* Sidebar */
+nav {
+  width: 260px;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+  background: rgba(2, 6, 23, 0.96);
+  border-right: 1px solid rgba(0, 255, 136, 0.45);
+  box-shadow:
+    8px 0 25px rgba(0, 255, 136, 0.08),
+    inset -1px 0 0 rgba(0, 255, 136, 0.12);
+  position: sticky;
+  top: 0;
+}
+
+nav::before {
+  content: "root@kali:~$ menu";
+  display: block;
+  margin-bottom: 1.4rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #00ff88;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.1);
+}
+
+nav img {
+  display: block;
+  width: 105px;
+  margin: 0 auto 1.6rem;
+  filter:
+    drop-shadow(0 0 8px rgba(56, 189, 248, 0.8))
+    drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
+  animation: logo-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes logo-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  margin-bottom: 0.65rem;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #d1fae5;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.95rem;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+nav a::before {
+  content: ">";
+  color: #00ff88;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.08);
+  border-color: rgba(0, 255, 136, 0.25);
+  box-shadow: 0 0 14px rgba(0, 255, 136, 0.12);
+  transform: translateX(3px);
+}
+
+nav a:hover::before {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* Link activo */
+nav a.nav-active {
+  color: #020617;
+  background: #00ff88;
+  border-color: #00ff88;
+  font-weight: 700;
+  box-shadow:
+    0 0 12px rgba(0, 255, 136, 0.45),
+    0 0 28px rgba(0, 255, 136, 0.18);
+}
+
+nav a.nav-active::before {
+  content: "$";
+  color: #020617;
+  opacity: 1;
+}
+
+/* Contenido principal */
+.main-layout > :not(nav) {
+  flex: 1;
+}

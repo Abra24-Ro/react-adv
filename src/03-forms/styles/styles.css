@@ -1,25 +1,208 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  background:
+    radial-gradient(circle at top, rgba(0, 255, 136, 0.12), transparent 35%),
+    linear-gradient(135deg, #020617, #050505 60%, #000000);
+  color: #d1fae5;
+}
+
+.form-page {
+  min-height: 100vh;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Card estilo terminal */
+.form-container {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(2, 6, 23, 0.92);
+  border: 1px solid #00ff88;
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow:
+    0 0 25px rgba(0, 255, 136, 0.22),
+    inset 0 0 18px rgba(0, 255, 136, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Barra superior tipo ventana terminal */
+.form-container::before {
+  content: "root@kali: ~/formik-basic";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #020617;
+  color: #00ff88;
+  border-bottom: 1px solid rgba(0, 255, 136, 0.45);
+  padding: 0.65rem 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.form-container h1 {
+  margin: 2.2rem 0 1.5rem;
+  font-size: 1.35rem;
+  text-align: center;
+  color: #00ff88;
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.75);
+}
+
+.form-container h1::before {
+  content: "$ ";
+  color: #38bdf8;
+}
+
 form {
-    display: flex;
-    flex-direction: column;
-    width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
-input, select {
-    margin-top: 5px;
-    outline: none;
-    padding: 10px;
+label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  letter-spacing: 0.4px;
 }
 
+label::before {
+  content: ">";
+  color: #00ff88;
+  margin-right: 0.45rem;
+}
 
+input,
+select {
+  width: 100%;
+  outline: none;
+  border: 1px solid rgba(0, 255, 136, 0.45);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  background: #020617;
+  color: #d1fae5;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.95rem;
+  caret-color: #00ff88;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+input::placeholder {
+  color: rgba(209, 250, 229, 0.35);
+}
+
+input:focus,
+select:focus {
+  border-color: #00ff88;
+  background: #000000;
+  box-shadow:
+    0 0 0 3px rgba(0, 255, 136, 0.15),
+    0 0 14px rgba(0, 255, 136, 0.35);
+}
+
+/* Botón estilo comando */
 button {
-    margin-top: 20px;
-    padding: 10px;
+  margin-top: 1rem;
+  border: 1px solid #00ff88;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(135deg, #003b24, #001f14);
+  color: #00ff88;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.2);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
-span, .error-message {
-    color: red;
+button::before {
+  content: "./";
+}
+
+button:hover:not(:disabled) {
+  background: #00ff88;
+  color: #020617;
+  box-shadow: 0 0 22px rgba(0, 255, 136, 0.65);
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  background: #111827;
+  color: rgba(0, 255, 136, 0.45);
+  border-color: rgba(0, 255, 136, 0.25);
+  box-shadow: none;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+  color: #7dd3fc;
+  cursor: pointer;
+}
+
+.checkbox-label::before {
+  content: "";
+  margin: 0;
+}
+
+.checkbox-label input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #00ff88;
+  cursor: pointer;
+}
+
+/* Errores estilo alerta terminal */
+span,
+.error-message {
+  color: #fb7185;
+  font-size: 0.82rem;
+  text-shadow: 0 0 6px rgba(251, 113, 133, 0.35);
+}
+
+.error-message::before {
+  content: "[error] ";
+  color: #ef4444;
 }
 
 .has-error {
-    border: 1px solid red;
+  border-color: #fb7185;
+  box-shadow: 0 0 10px rgba(251, 113, 133, 0.3);
+}
+
+.has-error:focus {
+  border-color: #fb7185;
+  box-shadow:
+    0 0 0 3px rgba(251, 113, 133, 0.15),
+    0 0 14px rgba(251, 113, 133, 0.4);
 }
