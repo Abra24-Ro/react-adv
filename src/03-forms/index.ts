@@ -10,3 +10,6 @@ export * from "./pages/FormikAbstract";
 export * from "./components/MyTextInput";
 export * from "./components/Myselect";
 export * from "./components/MyCheckbox";
+
+export * from "./pages/DynamicFormPage"
+export * from "./pages/RegisterFormikPage"

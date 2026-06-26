@@ -37,7 +37,7 @@ body {
 
 /* Barra superior tipo ventana terminal */
 .form-container::before {
-  content: "root@kali: ~/formik-basic";
+  content: "root@kali";
   position: absolute;
   top: 0;
   left: 0;
@@ -63,10 +63,13 @@ body {
   color: #38bdf8;
 }
 
-form {
+form,.form {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+}
+.p-t{
+  padding-top: 1.2rem;
 }
 
 label {
